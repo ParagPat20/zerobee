@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZeroBee: plan your perfboard before you solder</title>
+<meta name="description" content="ZeroBee helps beginners wire a perfboard (ZeroPCB). Draw the circuit, let it find the paths, then follow the solder steps. For Windows.">
+<meta property="og:title" content="ZeroBee: plan your perfboard before you solder">
+<meta property="og:description" content="Draw the circuit, let it find the paths, then follow the solder steps. For beginners, on Windows.">
+<meta property="og:url" content="https://paragpat20.github.io/zerobee/">
+<meta property="og:image" content="https://paragpat20.github.io/zerobee/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc629">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="name" href="#top"><svg viewBox="9 4 82 92" aria-hidden="true"><path d="M50 11L83.770 30.500V69.500L50 89L16.230 69.500V30.500Z" fill="#15130e" stroke="#15130e" stroke-width="13" stroke-linejoin="round"/><path d="M33 35.500H68L32 64.500H67" fill="none" stroke="#ffc629" stroke-width="9.500" stroke-linejoin="round" stroke-linecap="round"/><g fill="#ffc629"><circle cx="32" cy="35.500" r="10"/><circle cx="68" cy="64.500" r="10"/></g><g fill="#15130e"><circle cx="32" cy="35.500" r="4.400"/><circle cx="68" cy="64.500" r="4.400"/></g></svg>ZeroBee</a>
+  <nav aria-label="Page"><a href="#how">How it works</a><a href="#install">Installing</a><a href="#questions">Questions</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="say">
+    <h1>Know where the wire goes before you solder</h1>
+    <p class="lead">ZeroBee is for beginners who want to get better at perfboard. Draw your circuit, let it find the paths, then follow the solder steps one at a time.</p>
+    <div class="get">
+      <!-- The installer is a file in the GitHub release. Change this link for a new version. -->
+      <a class="button" id="download" href="https://github.com/ParagPat20/zerobee/releases/download/v0.10.1/ZeroBee-Setup-0.10.1.exe">Download for Windows</a>
+      <button class="button" id="send" type="button" hidden>Send this page to my computer</button>
+      <p class="facts" id="facts">Version 0.10.1, 116 MB. Needs 64-bit Windows 10 or 11.</p>
+      <p class="facts" id="said" role="status"></p>
+    </div>
+  </div>
+
+  <div class="bench" id="bench">
+    <figure>
+      <img id="board" src="img/board-under-under.webp" width="1087" height="860" alt="Underside of a line follower board with a coloured wire for every connection" fetchpriority="high">
+      <figcaption id="tells"><strong>Wires underneath.</strong> 24 wires, soldered pin to pin. The parts side stays clean.</figcaption>
+    </figure>
+    <form class="picks" id="picks" hidden>
+      <fieldset><legend>Wire it with</legend>
+        <label><input type="radio" name="style" value="solder"><span>Solder lines</span></label>
+        <label><input type="radio" name="style" value="mixed"><span>Solder and wire</span></label>
+        <label><input type="radio" name="style" value="top"><span>Wires on top</span></label>
+        <label><input type="radio" name="style" value="under" checked><span>Wires underneath</span></label>
+      </fieldset>
+      <fieldset><legend>Look at the</legend>
+        <label><input type="radio" name="side" value="top"><span>Top</span></label>
+        <label><input type="radio" name="side" value="under" checked><span>Underside</span></label>
+      </fieldset>
+    </form>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <h2>From circuit to soldered board</h2>
+  <ol>
+    <li><img src="img/draw.webp" width="1000" height="750" loading="lazy" alt="A circuit drawn in ZeroBee, with coloured lines joining an Arduino Nano to a motor driver"><h3>Draw the circuit</h3><p>Click a part to add it. Click a pin, then the pin it joins. About 100 everyday parts are on the shelf, with over 5,000 more to search.</p></li>
+    <li><img src="img/route.webp" width="1000" height="750" loading="lazy" alt="The underside of a ZeroPCB with wires planned side by side"><h3>Press Auto route</h3><p>ZeroBee tries many layouts on the board you own and draws the paths so that none of them cross. If it can't reach a pin, it tells you which one.</p></li>
+    <li><img src="img/turn.webp" width="1000" height="750" loading="lazy" alt="The finished board in 3D with an Arduino Nano, motor driver, switch and screw terminals"><h3>Turn it around in 3D</h3><p>See where each part sits. Click a wire to follow it from pin to pin, through each hole.</p></li>
+    <li><img src="img/solder.webp" width="1000" height="750" loading="lazy" alt="One solder step in ZeroBee: the path is lit up and the instructions are beside it"><h3>Solder it, step by step</h3><p>Each step lights up one path and tells you what to cut, strip and join. The last steps are meter tests to do before you connect power.</p></li>
+  </ol>
+</section>
+
+<section class="more">
+  <div class="cover"><img src="img/cover.webp" width="1000" height="750" loading="lazy" alt="A yellow snap-fit cover made around the board"></div>
+  <div>
+    <h2>In a hurry? Ask your AI</h2>
+    <p>ZeroBee connects to AI assistants over MCP. Tell yours what you want to build, and it can add the parts, join the pins, lay out the board and make a cover to 3D print. You see each change as it happens, and you can undo it.</p>
+    <p class="ask">"Make me a robot that avoids walls, on a 7 × 9 cm board."</p>
+    <p>You still do the soldering. This just speeds things up.</p>
+  </div>
+</section>
+
+<section class="install" id="install">
+  <h2>Installing it</h2>
+  <ol>
+    <li>Open <b>ZeroBee-Setup-0.10.1.exe</b> from your Downloads folder.</li>
+    <li>Windows may say it protected your PC, because ZeroBee is new and isn't signed by a paid certificate yet. If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>.</li>
+    <li>Follow the installer, then open ZeroBee and pick <b>LED blinker</b> for a good first build.</li>
+  </ol>
+  <details><summary>Check the file first</summary><p>In PowerShell, run this in your Downloads folder:</p><pre>Get-FileHash ZeroBee-Setup-0.10.1.exe</pre><p>The SHA-256 should be:</p><pre>873854055f62128b98bcae2d70db930f5905cd9cfd90b1fa573ee2936b9c40b0</pre></details>
+</section>
+
+<section class="questions" id="questions">
+  <h2>Questions</h2>
+  <dl>
+    <div><dt>Is there a Mac version?</dt><dd>Not yet. It hasn't been tested on a Mac, so there's nothing to download.</dd></div>
+    <div><dt>Which boards does it know?</dt><dd>Single-sided and double-sided ZeroPCB (perfboard) and Veroboard, in common sizes or your own. Holes are 2.54 mm apart.</dd></div>
+    <div><dt>Can it use surface-mount parts?</dt><dd>No. ZeroBee is for parts with pins that go through the holes.</dd></div>
+    <div><dt>Does it work without internet?</dt><dd>Yes, except for looking up parts on LCSC. AI assistants usually need their own connection.</dd></div>
+    <div><dt>Will the printed cover fit?</dt><dd>It's measured from your board and parts, but the fit has only been checked on a computer. Print the base first and try your board in it.</dd></div>
+    <div><dt>Can I trust the plan?</dt><dd>ZeroBee checks its own drawing for shorts, crossings and missed pins. Pin orders vary between makers, so check yours against the datasheet, and do the meter tests before you connect power.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer><p>Part footprints and 3D models are from the <a href="https://www.kicad.org/libraries/license/">KiCad libraries</a>, shared under CC BY-SA 4.0. Arduino is a trademark of Arduino SA. ZeroBee isn't connected with either.</p></footer>
+<script src="script.js"></script>
+</body>
+</html>
